@@ -132,3 +132,14 @@ func conditionalCleanup(needsCleanup: Bool) {
 避免在 defer 中执行耗时或可能失败的操作。
 
 结合 do-catch 和错误处理机制，确保程序健壮性。
+
+### 嵌套 defer 的执行规则
+‌- 作用域限定‌：
+
+内层 defer 的作用域是‌外层 defer 的闭包内部‌。
+外层 defer 的代码执行完毕后，才会执行内层 defer。
+‌
+- 执行顺序‌：
+
+同一作用域中的 defer 按‌反向顺序‌执行。
+嵌套的 defer 会在其所在代码块退出前触发。
